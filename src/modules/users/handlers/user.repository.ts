@@ -1,17 +1,17 @@
 import { Request } from "express";
-import { PrismaAPIFeatures } from "../../common/utils/apiFeatures";
-import { User } from "../../generated/prisma/client";
+import { PrismaAPIFeatures } from "../../../common/utils/apiFeatures";
+import { User } from "../../../generated/prisma/client";
 import {
   UserFindManyArgs,
   UserWhereInput,
-} from "../../generated/prisma/models";
-import { prisma } from "../../prisma/client";
+} from "../../../generated/prisma/models";
+import { prisma } from "../../../prisma/client";
 import {
   CreateUserDTO,
   UpdateUserDTO,
   UserQueryDto,
   UserResponse,
-} from "./user.types";
+} from "../types/user.types";
 
 export const userRepository = {
   getAll: async (query: UserQueryDto) => {
@@ -60,8 +60,6 @@ export const userRepository = {
       where: {
         username,
       },
-      omit: {
-        password: true,
-      },
+    
     }),
 };

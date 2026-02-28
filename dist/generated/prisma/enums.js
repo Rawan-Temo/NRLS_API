@@ -9,4 +9,36 @@
 * 🟢 You can import this file directly.
 */
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.MediaFileType = exports.EventType = exports.PublicationType = exports.ContentType = exports.LanguageEnum = void 0;
+exports.LanguageEnum = {
+    ar: 'ar',
+    ku: 'ku',
+    en: 'en'
+};
+exports.ContentType = {
+    text: 'text',
+    infographic: 'infographic',
+    video: 'video',
+    documentary: 'documentary',
+    report: 'report',
+    survey: 'survey',
+    publication: 'publication',
+    event: 'event'
+};
+exports.PublicationType = {
+    magazine: 'magazine',
+    book: 'book'
+};
+exports.EventType = {
+    dialogue_session: 'dialogue_session',
+    forum: 'forum',
+    meeting: 'meeting',
+    center_news: 'center_news'
+};
+exports.MediaFileType = {
+    image: 'image',
+    video: 'video',
+    pdf: 'pdf',
+    audio: 'audio'
+};
 //# sourceMappingURL=enums.js.map

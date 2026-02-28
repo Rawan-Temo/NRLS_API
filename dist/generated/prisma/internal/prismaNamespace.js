@@ -48,7 +48,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.defineExtension = exports.UserOrderByRelevanceFieldEnum = exports.SortOrder = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
+exports.defineExtension = exports.UserOrderByRelevanceFieldEnum = exports.SurveyOptionOrderByRelevanceFieldEnum = exports.SurveyOrderByRelevanceFieldEnum = exports.EventOrderByRelevanceFieldEnum = exports.PublicationOrderByRelevanceFieldEnum = exports.FileOrderByRelevanceFieldEnum = exports.CommentOrderByRelevanceFieldEnum = exports.TagOrderByRelevanceFieldEnum = exports.PostOrderByRelevanceFieldEnum = exports.AuthorOrderByRelevanceFieldEnum = exports.CategoryOrderByRelevanceFieldEnum = exports.LanguageOrderByRelevanceFieldEnum = exports.NullsOrder = exports.SortOrder = exports.UserScalarFieldEnum = exports.SurveyOptionScalarFieldEnum = exports.SurveyScalarFieldEnum = exports.EventScalarFieldEnum = exports.PublicationScalarFieldEnum = exports.FileScalarFieldEnum = exports.CommentScalarFieldEnum = exports.PostTagScalarFieldEnum = exports.TagScalarFieldEnum = exports.PostScalarFieldEnum = exports.AuthorScalarFieldEnum = exports.CategoryScalarFieldEnum = exports.LanguageScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/client"));
 /**
  * Prisma Errors
@@ -72,12 +72,12 @@ exports.Sql = runtime.Sql;
 exports.Decimal = runtime.Decimal;
 exports.getExtensionContext = runtime.Extensions.getExtensionContext;
 /**
- * Prisma Client JS version: 7.1.0
- * Query Engine version: ab635e6b9d606fa5c8fb8b1a7f909c3c3c1c98ba
+ * Prisma Client JS version: 7.4.1
+ * Query Engine version: 55ae170b1ced7fc6ed07a15f110549408c501bb3
  */
 exports.prismaVersion = {
-    client: "7.1.0",
-    engine: "ab635e6b9d606fa5c8fb8b1a7f909c3c3c1c98ba"
+    client: "7.4.1",
+    engine: "55ae170b1ced7fc6ed07a15f110549408c501bb3"
 };
 exports.NullTypes = {
     DbNull: runtime.NullTypes.DbNull,
@@ -103,6 +103,18 @@ exports.JsonNull = runtime.JsonNull;
  */
 exports.AnyNull = runtime.AnyNull;
 exports.ModelName = {
+    Language: 'Language',
+    Category: 'Category',
+    Author: 'Author',
+    Post: 'Post',
+    Tag: 'Tag',
+    PostTag: 'PostTag',
+    Comment: 'Comment',
+    File: 'File',
+    Publication: 'Publication',
+    Event: 'Event',
+    Survey: 'Survey',
+    SurveyOption: 'SurveyOption',
     User: 'User'
 };
 /**
@@ -114,21 +126,227 @@ exports.TransactionIsolationLevel = runtime.makeStrictEnum({
     RepeatableRead: 'RepeatableRead',
     Serializable: 'Serializable'
 });
+exports.LanguageScalarFieldEnum = {
+    id: 'id',
+    code: 'code',
+    name: 'name',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+};
+exports.CategoryScalarFieldEnum = {
+    id: 'id',
+    slug: 'slug',
+    nameAr: 'nameAr',
+    nameKu: 'nameKu',
+    nameEn: 'nameEn',
+    description: 'description',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+};
+exports.AuthorScalarFieldEnum = {
+    id: 'id',
+    fullName: 'fullName',
+    slug: 'slug',
+    bio: 'bio',
+    profileImage: 'profileImage',
+    email: 'email',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+};
+exports.PostScalarFieldEnum = {
+    id: 'id',
+    originalPostId: 'originalPostId',
+    authorId: 'authorId',
+    categoryId: 'categoryId',
+    contentType: 'contentType',
+    language: 'language',
+    title: 'title',
+    slug: 'slug',
+    excerpt: 'excerpt',
+    content: 'content',
+    metaTitle: 'metaTitle',
+    metaDescription: 'metaDescription',
+    featuredImage: 'featuredImage',
+    viewCount: 'viewCount',
+    isPublished: 'isPublished',
+    publishedAt: 'publishedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+};
+exports.TagScalarFieldEnum = {
+    id: 'id',
+    nameAr: 'nameAr',
+    nameKu: 'nameKu',
+    nameEn: 'nameEn',
+    slug: 'slug',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+};
+exports.PostTagScalarFieldEnum = {
+    postId: 'postId',
+    tagId: 'tagId'
+};
+exports.CommentScalarFieldEnum = {
+    id: 'id',
+    postId: 'postId',
+    name: 'name',
+    email: 'email',
+    comment: 'comment',
+    isApproved: 'isApproved',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+};
+exports.FileScalarFieldEnum = {
+    id: 'id',
+    postId: 'postId',
+    fileType: 'fileType',
+    src: 'src',
+    altText: 'altText',
+    caption: 'caption',
+    mimeType: 'mimeType',
+    fileSizeKb: 'fileSizeKb',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+};
+exports.PublicationScalarFieldEnum = {
+    id: 'id',
+    postId: 'postId',
+    publicationType: 'publicationType',
+    issueNumber: 'issueNumber',
+    volume: 'volume',
+    isbn: 'isbn',
+    downloadUrl: 'downloadUrl',
+    coverImage: 'coverImage',
+    pageCount: 'pageCount',
+    publishYear: 'publishYear',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+};
+exports.EventScalarFieldEnum = {
+    id: 'id',
+    postId: 'postId',
+    eventType: 'eventType',
+    eventDate: 'eventDate',
+    location: 'location',
+    attendeesCount: 'attendeesCount',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+};
+exports.SurveyScalarFieldEnum = {
+    id: 'id',
+    postId: 'postId',
+    question: 'question',
+    isActive: 'isActive',
+    closesAt: 'closesAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+};
+exports.SurveyOptionScalarFieldEnum = {
+    id: 'id',
+    surveyId: 'surveyId',
+    optionText: 'optionText',
+    voteCount: 'voteCount',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
 exports.UserScalarFieldEnum = {
     id: 'id',
     username: 'username',
+    fullName: 'fullName',
     password: 'password',
+    email: 'email',
+    role: 'role',
+    active: 'active',
+    refreshToken: 'refreshToken',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
 };
 exports.SortOrder = {
     asc: 'asc',
     desc: 'desc'
 };
+exports.NullsOrder = {
+    first: 'first',
+    last: 'last'
+};
+exports.LanguageOrderByRelevanceFieldEnum = {
+    name: 'name'
+};
+exports.CategoryOrderByRelevanceFieldEnum = {
+    slug: 'slug',
+    nameAr: 'nameAr',
+    nameKu: 'nameKu',
+    nameEn: 'nameEn',
+    description: 'description'
+};
+exports.AuthorOrderByRelevanceFieldEnum = {
+    fullName: 'fullName',
+    slug: 'slug',
+    bio: 'bio',
+    profileImage: 'profileImage',
+    email: 'email'
+};
+exports.PostOrderByRelevanceFieldEnum = {
+    title: 'title',
+    slug: 'slug',
+    excerpt: 'excerpt',
+    content: 'content',
+    metaTitle: 'metaTitle',
+    metaDescription: 'metaDescription',
+    featuredImage: 'featuredImage'
+};
+exports.TagOrderByRelevanceFieldEnum = {
+    nameAr: 'nameAr',
+    nameKu: 'nameKu',
+    nameEn: 'nameEn',
+    slug: 'slug'
+};
+exports.CommentOrderByRelevanceFieldEnum = {
+    name: 'name',
+    email: 'email',
+    comment: 'comment'
+};
+exports.FileOrderByRelevanceFieldEnum = {
+    src: 'src',
+    altText: 'altText',
+    caption: 'caption',
+    mimeType: 'mimeType'
+};
+exports.PublicationOrderByRelevanceFieldEnum = {
+    issueNumber: 'issueNumber',
+    volume: 'volume',
+    isbn: 'isbn',
+    downloadUrl: 'downloadUrl',
+    coverImage: 'coverImage'
+};
+exports.EventOrderByRelevanceFieldEnum = {
+    location: 'location'
+};
+exports.SurveyOrderByRelevanceFieldEnum = {
+    question: 'question'
+};
+exports.SurveyOptionOrderByRelevanceFieldEnum = {
+    optionText: 'optionText'
+};
 exports.UserOrderByRelevanceFieldEnum = {
-    id: 'id',
     username: 'username',
-    password: 'password'
+    fullName: 'fullName',
+    password: 'password',
+    email: 'email',
+    role: 'role',
+    refreshToken: 'refreshToken'
 };
 exports.defineExtension = runtime.Extensions.defineExtension;
 //# sourceMappingURL=prismaNamespace.js.map

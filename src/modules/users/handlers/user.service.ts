@@ -1,6 +1,6 @@
 import { Request } from "express";
 import { userRepository } from "./user.repository";
-import { CreateUserDTO, UpdateUserDTO, UserQueryDto } from "./user.types";
+import { CreateUserDTO, UpdateUserDTO, UserQueryDto } from "../types/user.types";
 
 export const UserService = {
   getAllUsers: (query: UserQueryDto) => {
@@ -12,6 +12,7 @@ export const UserService = {
   getUserById: (id: any) => {
     return userRepository.getById(id);
   },
+
   updateUser: (data: UpdateUserDTO, id: any) => {
     return userRepository.update(data, id);
   },
@@ -21,4 +22,7 @@ export const UserService = {
   findByUsername: (username: string) => {
     return userRepository.findByUsername(username);
   },
+  saveRefreshToken: (userId: any, refreshToken: any) => {
+    return userRepository.update({ refreshToken }, userId);
+  }
 };

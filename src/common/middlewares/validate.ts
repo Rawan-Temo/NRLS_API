@@ -12,9 +12,6 @@ export const validate = (schema: any) => {
     }
   };
 };
-// GO FIBER TypeScript javascript express DBS GORM SEQUELIZE PRISMA MONGOOSE Docker
-// N Tier archetecture
-// front end  archetecture
 
 export function validateQuery<T extends QueryParams>(fieldschema: string[]) {
   return (
@@ -24,7 +21,6 @@ export function validateQuery<T extends QueryParams>(fieldschema: string[]) {
   ) => {
     try {
       const queryFields = req.query;
-      console.log("Test");
 
       if (queryFields.sort) {
         const sortFields = queryFields.sort.split(",");

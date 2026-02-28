@@ -4,6 +4,7 @@ import morgan from "morgan";
 import routes from "./routes/index";
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import { createDefaultUser } from "./common/middlewares/createDefaultUser";
 //
 const app = express();
 dotenv.config();
@@ -12,8 +13,13 @@ app.use(morgan("dev"));
 app.use(cookieParser());
 app.use(cors());
 app.set("query parser", "extended");
+ 
 
+createDefaultUser(); 
 app.use("/api", routes);
+
+
+
 app.listen(process.env.PORT || 8000, () => {
   console.log(`Server is running on port ${process.env.PORT || 8000}`);
 });

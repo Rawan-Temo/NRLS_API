@@ -6,7 +6,7 @@
   "scripts": {
     "start": " node ./dist/index.js",
     "build": " tsc",
-    "dev": " nodemon src/index.ts",
+    "dev": "nodemon --exec ts-node --files src/index.ts",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:migrate:name": "prisma migrate dev --name",
@@ -21,6 +21,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/morgan": "^1.9.10",
     "prisma": "^7.1.0",
     "typescript": "^5.9.3"
@@ -37,6 +38,7 @@
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
     "morgan": "^1.10.1",
     "nodemon": "^3.1.11",
     "ts-node": "^10.9.2",

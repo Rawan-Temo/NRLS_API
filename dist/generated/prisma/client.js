@@ -59,8 +59,8 @@ __exportStar(require("./enums"), exports);
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Languages
+ * const languages = await prisma.language.findMany()
  * ```
  *
  * Read more in our [docs](https://pris.ly/d/client).
